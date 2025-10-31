@@ -93,8 +93,6 @@ public class ImageSelection {
     public void setCustomBulletImage(String pathOrUrl) {
         Image img = loadImageFromPathOrUrl(pathOrUrl);
         if (img != null) {
-            // You have not yet modified bullet code, so warn user instead of breaking game
-            //GameExceptions.showErrorDialog("Bullet image feature coming soon.");
             bulletImage = img; //  storing bullet image
         } else {
             GameExceptions.showErrorDialog("Could not load Bullet image: " + pathOrUrl);

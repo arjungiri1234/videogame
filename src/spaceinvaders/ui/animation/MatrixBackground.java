@@ -2,11 +2,30 @@ package spaceinvaders.ui.animation;
 
 import java.awt.*;
 import java.util.Random;
+import spaceinvaders.SpaceInvadersUI;
 
 public class MatrixBackground implements BackgroundAnimation {
 
     private final Random rand = new Random();
     private final int[] yPositions = new int[120];
+
+    private final int width;
+    private final int height;
+
+    //  New main constructor (matches StarsBackground design)
+    public MatrixBackground(int width, int height) {
+        this.width = width;
+        this.height = height;
+
+        for (int i = 0; i < yPositions.length; i++) {
+            yPositions[i] = rand.nextInt(height);
+        }
+    }
+
+    // Overload for BackgroundMenu → new MatrixBackground(game)
+    public MatrixBackground(SpaceInvadersUI game) {
+        this(game.getWidth(), game.getHeight()); // reusing  above constructor
+    }
 
     @Override
     public void update() {
