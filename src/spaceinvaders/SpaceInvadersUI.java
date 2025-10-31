@@ -6,6 +6,11 @@ import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.*;
 
+
+import spaceinvaders.ui.animation.BackgroundAnimation;   // NEW
+import spaceinvaders.ui.animation.StarsBackground;        // NEW (default animation)
+import spaceinvaders.ui.animation.MatrixBackground;    // used if selected in menu later
+
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
 
     private final Timer timer;
@@ -24,6 +29,14 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     
     private boolean shooting = false; // Tracks if space is held
     private Timer fireTimer; // Fires bullets repeatedly
+
+        // Adding Background animation reference
+    private BackgroundAnimation backgroundAnimation;
+
+    // Adding Setter so menus can change animation
+    public void setBackgroundAnimation(BackgroundAnimation animation) {
+        this.backgroundAnimation = animation;
+    }
 
     // Constructor
     public SpaceInvadersUI() {
@@ -63,6 +76,11 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     // ListenerActions and add overloading
     public void actionPerformed(ActionEvent e) {
         listenerActions.updatePositions(this);
+
+        // Update background animation every frame
+        if (backgroundAnimation != null) {
+            backgroundAnimation.update();
+        }
         repaint();
     }
 
@@ -97,7 +115,15 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     // Let's move these methods into a separate PaintUI class
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        setBackground(Color.BLACK);
+
+        // Draw animated background first
+        if (backgroundAnimation != null) {
+            backgroundAnimation.draw(g, getWidth(), getHeight());
+        }
+        else{
+             setBackground(Color.BLACK);
+        }
+       
 
         // Draw shooter (rectangle)
         paintingActions.drawShooter(g, this);
