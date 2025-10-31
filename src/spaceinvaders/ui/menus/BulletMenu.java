@@ -14,8 +14,8 @@ public class BulletMenu extends JMenu {
         this.game = game;
 
         // Predefined bullet images (or shapes later if needed)
-        addMenuItem("Bullet 1", "./src/spaceinvaders/resources/Bullet1.png");
-        addMenuItem("Bullet 2", "./src/spaceinvaders/resources/Bullet2.png");
+        addMenuItem("Bullet 1", "./src/spaceinvaders/resources/Bullet1.jpg");
+        addMenuItem("Bullet 2", "./src/spaceinvaders/resources/Bullet2.jpg");
 
         addSeparator();
 
