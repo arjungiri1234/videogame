@@ -95,7 +95,7 @@ public class ImageSelection {
         if (img != null) {
             // You have not yet modified bullet code, so warn user instead of breaking game
             //GameExceptions.showErrorDialog("Bullet image feature coming soon.");
-            bulletImage = img; // ✅ store bullet image
+            bulletImage = img; //  storing bullet image
         } else {
             GameExceptions.showErrorDialog("Could not load Bullet image: " + pathOrUrl);
         }
