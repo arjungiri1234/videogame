@@ -26,13 +26,25 @@ public class PaintingActions {
         }
     }
 
-    public void drawBullets(Graphics g, java.util.List<SpaceInvadersUI.Bullet> bullets) {
-        g.setColor(Color.YELLOW);
+    public void drawBullets(Graphics g, java.util.List<SpaceInvadersUI.Bullet> bullets, SpaceInvadersUI game) {
+
+        Image bulletImg = game.imageSelection.getBulletImage(); 
+
         for (SpaceInvadersUI.Bullet bullet : bullets) {
+        if (bulletImg != null) {
+            //  draw bullet image if menu selected
+            g.drawImage(bulletImg, bullet.x - 5, bullet.y, 10, 20, game);
+            } 
+       else {
+
+            g.setColor(Color.YELLOW);
+      
+            
             // Make the bullet into a triangle. Remember where the origin is on the game
             int[] xPoints = { bullet.x, bullet.x - 5, bullet.x + 5 };
             int[] yPoints = { bullet.y, bullet.y + 10, bullet.y + 10 };
             g.fillPolygon(xPoints, yPoints, 3);
         }
     }
+  }
 }
