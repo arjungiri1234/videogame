@@ -22,5 +22,9 @@ public class GameMenuBar extends JMenuBar {
         // Music Menu
         MusicMenu musicMenu = new MusicMenu();
         add(musicMenu);
+
+        BackgroundMenu bgMenu = new BackgroundMenu(game);
+        add(bgMenu);
+
     }
 }

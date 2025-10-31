@@ -6,6 +6,11 @@ import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.*;
 
+
+import spaceinvaders.ui.animation.BackgroundAnimation;   // NEW
+import spaceinvaders.ui.animation.StarsBackground;        // NEW (default animation)
+import spaceinvaders.ui.animation.MatrixBackground;    // used if selected in menu later
+
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
 
     private final Timer timer;
@@ -20,6 +25,18 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
     public static int breakpointcounter = 0;
+
+    
+    private boolean shooting = false; // Tracks if space is held
+    private Timer fireTimer; // Fires bullets repeatedly
+
+        // Adding Background animation reference
+    private BackgroundAnimation backgroundAnimation;
+
+    // Adding Setter so menus can change animation
+    public void setBackgroundAnimation(BackgroundAnimation animation) {
+        this.backgroundAnimation = animation;
+    }
 
     // Constructor
     public SpaceInvadersUI() {
@@ -41,6 +58,17 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         setFocusable(true);
         addKeyListener(this);
         timer.start();
+
+        fireTimer = new Timer(200, e -> {
+            if (shooting) {
+                int shooter_X = getShooter_X_Coordinate();
+                int width = getShooterWidth();
+                int height = getShooterHeight();
+
+                bullets.add(new Bullet(shooter_X + width / 2, getHeight() - height));
+            }
+        });
+        fireTimer.start();  // Start bullet firing system
     }
 
     @Override
@@ -48,17 +76,31 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     // ListenerActions and add overloading
     public void actionPerformed(ActionEvent e) {
         listenerActions.updatePositions(this);
+
+        // Update background animation every frame
+        if (backgroundAnimation != null) {
+            backgroundAnimation.update();
+        }
         repaint();
     }
 
     @Override
     public void keyPressed(KeyEvent e) {
         listenerActions.keyPressed(e, this);
+        
+    // Start shooting when SPACE is held
+        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+        shooting = true;
+    }
     }
 
     @Override
     public void keyReleased(KeyEvent e) {
         listenerActions.keyReleased(e, this);
+        // Stop shooting when SPACE is released
+        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            shooting = false;
+        }
     }
 
     @Override
@@ -66,13 +108,22 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         // Not used. Not providing an implementation Violates Interface Segregation
         // Principle
         // Could be used for character keys.
+     
     }
 
     @Override
     // Let's move these methods into a separate PaintUI class
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        setBackground(Color.BLACK);
+
+        // Draw animated background first
+        if (backgroundAnimation != null) {
+            backgroundAnimation.draw(g, getWidth(), getHeight());
+        }
+        else{
+             setBackground(Color.BLACK);
+        }
+       
 
         // Draw shooter (rectangle)
         paintingActions.drawShooter(g, this);

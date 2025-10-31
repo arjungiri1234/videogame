@@ -28,46 +28,17 @@ public class ImageSelection {
     }
 
     public void setGameImages() {
-        shooterImage = loadImage("shooter", "./resources/ShooterImage.png");
-        invaderImage = loadImage("invader", "./resources/InvaderImage.png");
+        shooterImage = loadDefaultImage("shooter", "./resources/ShooterImage.png");
+        invaderImage = loadDefaultImage("invader", "./resources/InvaderImage.png");
     }
 
-    private static Image loadImage(String imageType, String defaultResourcePath) {
-        String imageUrl = JOptionPane.showInputDialog(null,
-                "Enter URL for " + imageType + " image (or leave blank for default):");
-
-        // Need to handle case where url is not an image, ie a png or jpeg.
-        if (imageUrl != null && !imageUrl.isEmpty()) {
-            try {
-                URI uri = new URI(imageUrl);
-                return ImageIO.read(uri.toURL());
-            } catch (IllegalArgumentException e) {
-                GameExceptions.showErrorDialog(
-                        "Illegal Argument " + imageUrl + " : " + e.getMessage()
-                                + "\nLoading default image instead");
-            } catch (URISyntaxException e) {
-                GameExceptions.showErrorDialog(
-                        "URL Syntax error for " + imageUrl + " : " + e.getMessage()
-                                + "\nLoading default image instead");
-            } catch (MalformedURLException e) {
-                GameExceptions.showErrorDialog(
-                        "Malformed URL for " + imageUrl + " : " + e.getMessage()
-                                + "\nLoading default image instead");
-            } catch (IOException e) {
-                GameExceptions.showErrorDialog(
-                        "Failed to load " + imageUrl + " : " + e.getMessage()
-                                + "\nLoading default image instead");
-            }
-        }
-
-        // If no URL is provided or URL fails, load the default resource
+    private static Image loadDefaultImage(String imageType, String defaultResourcePath) {
         try {
             return ImageIO.read(ImageSelection.class.getResource(defaultResourcePath));
-        } catch (IOException e) {
+        } catch (IOException | IllegalArgumentException e) {
             GameExceptions.showErrorDialog("Failed to load default " + imageType + " image: " + e.getMessage());
+            return null;
         }
-
-        return null;
     }
 
      // Used by ShooterImageMenu and InvaderImageMenu
@@ -93,9 +64,7 @@ public class ImageSelection {
     public void setCustomBulletImage(String pathOrUrl) {
         Image img = loadImageFromPathOrUrl(pathOrUrl);
         if (img != null) {
-            // You have not yet modified bullet code, so warn user instead of breaking game
-            //GameExceptions.showErrorDialog("Bullet image feature coming soon.");
-            bulletImage = img; // ✅ store bullet image
+            bulletImage = img; //  storing bullet image
         } else {
             GameExceptions.showErrorDialog("Could not load Bullet image: " + pathOrUrl);
         }
