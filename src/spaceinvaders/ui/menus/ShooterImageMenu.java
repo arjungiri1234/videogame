@@ -16,8 +16,8 @@ public class ShooterImageMenu extends JMenu {
 
         // Predefined shooter images
         addMenuItem("Shooter Original", "./src/spaceinvaders/resources/ShooterImage.png");
-        addMenuItem("Shooter 1", "./src/spaceinvaders/resources/Shooter1.png");
-        addMenuItem("Shooter 2", "./src/spaceinvaders/resources/Shooter2.png");
+        addMenuItem("Shooter 1", "./src/spaceinvaders/resources/Shooter1.jpg");
+        addMenuItem("Shooter 2", "./src/spaceinvaders/resources/Shooter2.jpg");
 
         addSeparator();
 

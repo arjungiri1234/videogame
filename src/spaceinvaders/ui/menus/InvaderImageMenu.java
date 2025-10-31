@@ -15,9 +15,9 @@ public class InvaderImageMenu extends JMenu {
 
         // Predefined invader images
         addMenuItem("Invader Original", "./src/spaceinvaders/resources/InvaderImage.png");
-        addMenuItem("Invader 1", "./src/spaceinvaders/resources/Invader1.png");
-        addMenuItem("Invader 2", "./src/spaceinvaders/resources/Invader2.png");
-        addMenuItem("Invader 3", "./src/spaceinvaders/resources/Invader3.png");
+        addMenuItem("Invader 1", "./src/spaceinvaders/resources/Invader1.jpg");
+        addMenuItem("Invader 2", "./src/spaceinvaders/resources/Invader2.jpg");
+ 
 
         addSeparator();
 
