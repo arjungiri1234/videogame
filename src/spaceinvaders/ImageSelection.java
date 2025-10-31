@@ -12,12 +12,19 @@ public class ImageSelection {
     private Image shooterImage;
     private Image invaderImage;
 
+     //  store bullet image
+    private Image bulletImage; 
+
     public Image getShooterImage() {
         return shooterImage;
     }
 
     public Image getInvaderImage() {
         return invaderImage;
+    }
+        //  getter for bullet image
+    public Image getBulletImage() { 
+        return bulletImage;
     }
 
     public void setGameImages() {
@@ -87,7 +94,8 @@ public class ImageSelection {
         Image img = loadImageFromPathOrUrl(pathOrUrl);
         if (img != null) {
             // You have not yet modified bullet code, so warn user instead of breaking game
-            GameExceptions.showErrorDialog("Bullet image feature coming soon.");
+            //GameExceptions.showErrorDialog("Bullet image feature coming soon.");
+            bulletImage = img; // ✅ store bullet image
         } else {
             GameExceptions.showErrorDialog("Could not load Bullet image: " + pathOrUrl);
         }
