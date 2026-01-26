@@ -13,7 +13,7 @@ public class Main {
             frame.add(game);
             frame.setJMenuBar(new GameMenuBar(frame, game));//adding a menubar 
             frame.setSize(600, 700);
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
             frame.setVisible(true);
         });
     }
